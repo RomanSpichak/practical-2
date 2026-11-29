@@ -70,7 +70,7 @@ cd practical-2
 ### 2. Compile the source files
 
 ```bash
-mvn install
+mvn -B clean package
 ```
 
 ### 3. Run the application
