@@ -5,7 +5,7 @@
 > A modern Java learning project focused on practical programming skills.
 
 [![Java](https://img.shields.io/badge/Java-100%25-orange?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com/)
-[![JDK](https://img.shields.io/badge/JDK-17+-blue?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![JDK](https://img.shields.io/badge/JDK-25+-blue?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![GitHub](https://img.shields.io/badge/GitHub-RomanSpichak-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RomanSpichak)
 
 ## 📖 Description
@@ -23,12 +23,13 @@
 mindmap
   root((Practical-2))
     Java
-      JDK 17+
+      JDK 25+
       Object-Oriented Programming
       Console Applications
     Tools
       Git
       Java IDE
+      Maven
       Command Line
 ```
 
@@ -52,7 +53,7 @@ flowchart LR
 
 | Requirement | Description |
 |---|---|
-| ☕ JDK | Version 17 or later |
+| ☕ JDK | Version 25 or later |
 | 💻 IDE / Terminal | IntelliJ IDEA, Eclipse, VS Code, or terminal |
 | 🐙 Git | Required to clone the repository |
 
