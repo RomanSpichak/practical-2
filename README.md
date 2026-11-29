@@ -56,6 +56,7 @@ flowchart LR
 | ☕ JDK | Version 25 or later |
 | 💻 IDE / Terminal | IntelliJ IDEA, Eclipse, VS Code, or terminal |
 | 🐙 Git | Required to clone the repository |
+|  Maven | Version 3 |
 
 ## 🚀 Getting Started
 
@@ -69,13 +70,13 @@ cd practical-2
 ### 2. Compile the source files
 
 ```bash
-javac -d out $(find . -name "*.java")
+mvn install
 ```
 
 ### 3. Run the application
 
 ```bash
-java -cp out Main
+java -jar target/table_v.2.1-fat.jar
 ```
 
 > ⚠️ The class name may differ depending on the project structure.
@@ -87,14 +88,6 @@ practical-2/
 ├── src/            # Java source code
 ├── README.md       # Project documentation
 └── ...             # Additional project files
-```
-
-## 🔧 Development
-
-After modifying the source code, rebuild the project:
-
-```bash
-javac -d out $(find src -name "*.java")
 ```
 
 ## 👤 Author
