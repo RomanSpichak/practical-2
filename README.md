@@ -1,4 +1,4 @@
-[![my_Java_Maven_pipeline_CI](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml/badge.svg)](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml)
+[![Build_Status](https://img.shields.io/github/actions/workflow/status/RomanSpichak/practical-2/main.yml?label=Build&logo=githubactions&logoColor=white&style=for-the-badge)](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml)
 
 # 🚀 Practical-2
 
