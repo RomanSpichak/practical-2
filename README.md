@@ -1,4 +1,4 @@
-[![Build_Status](https://img.shields.io/github/actions/workflow/status/RomanSpichak/practical-2/main.yml?label=123Build&logo=githubactions&logoColor=white&style=for-the-badge)](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml)
+[![Build_Status](https://img.shields.io/github/actions/workflow/status/RomanSpichak/practical-2/main.yml?label=STATUS_OF_LAST_BUILD&logo=githubactions&logoColor=white&style=for-the-badge)](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml)
 
 # 🚀 Practical-2
 
