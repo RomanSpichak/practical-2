@@ -1,7 +1,7 @@
-#-----------------------------------------------*
-# My pipeline CI. Table of "Multiply Numbers"   *
-# Roman Spichak learning java at SHPP IT-School *
-#-----------------------------------------------*
+#----------------------------------------------*
+#   Pipeline CI. Table of "Multiply Numbers"   *
+# Roman Spichak backend java at SHPP IT-School *
+#----------------------------------------------*
 
 name: my_Java_Maven_pipeline_CI
 
@@ -16,11 +16,11 @@ jobs:
 
     steps:
 
-      - name: Clone repo to current VM
+      - name: Clone repo from GitHub
         uses: actions/checkout@v7
 
-      - name: Installing JAR (testing, then install)
+      - name: Install JAR
         run: mvn clean install
 
-      - name: Printing table (Using Logger)
+      - name: Printing table to
         run: java -jar target/table_v.2.1-fat.jar
