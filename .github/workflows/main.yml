@@ -16,11 +16,11 @@ jobs:
 
     steps:
 
-      - name: Clone repo from GitHub
+      - name: Clone repository
         uses: actions/checkout@v7
 
-      - name: Install JAR
+      - name: Package JAR
         run: mvn -B clean package
 
-      - name: Printing table to
+      - name: Printing table
         run: java -jar target/table_v.2.1-fat.jar
