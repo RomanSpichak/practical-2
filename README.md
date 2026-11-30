@@ -10,13 +10,15 @@
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-Automation-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
 [![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-Java_IDE-000000?style=for-the-badge&logo=intellijidea&logoColor=white)](https://www.jetbrains.com/idea/)
 [![SonarQube](https://img.shields.io/badge/SonarQube-Code_Quality-4E9BCD?style=for-the-badge&logo=sonarqube&logoColor=white)](https://www.sonarsource.com/products/sonarqube/)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/RomanSpichak/practical-2/main.yml?label=Build-Status&logo=githubactions&logoColor=white&style=for-the-badge)](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml)
+
+## `Last build`
+[![Build Status](https://img.shields.io/github/actions/workflow/status/RomanSpichak/practical-2/main.yml?label=Status&logo=githubactions&logoColor=white&style=for-the-badge)](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml)
 
 ## 📖 Description
 
-**Practical-2** is a Java learning project developed using Maven.
-
-The project demonstrates application development with Java 25+, dependency management and build automation with Maven, version control with Git, and CI/CD practices. Amazon AWS is used as part of the cloud infrastructure, while IntelliJ IDEA, the command line, and SonarQube support development, execution, and code-quality analysis.
+> **Practical-2** is a Java learning project developed using Maven.
+>
+> The project demonstrates application development with Java 25+, dependency management and build automation with Maven, version control with Git, and CI/CD practices. Amazon AWS is used as part of the cloud infrastructure, while IntelliJ IDEA, the command line, and SonarQube support development, execution, and code-quality analysis.
 
 ## 🧰 Tools and Technologies
 
@@ -134,7 +136,7 @@ Maven will generate build artifacts in the `target/` directory.
 Run the application:
 
 ```bash
-java -jar target/practical-2.jar
+java -jar target/table_2.1.0-fat.jar
 ```
 
 > Replace `practical-2.jar` with the actual JAR name from the `target/` directory if it differs.
