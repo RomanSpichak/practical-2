@@ -1,5 +1,3 @@
-[![Build_Status](https://img.shields.io/github/actions/workflow/status/RomanSpichak/practical-2/main.yml?label=BUILD_STATUS&logo=githubactions&logoColor=white&style=for-the-badge)](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml)
-
 # 🚀 Practical-2
 
 > Java application with Maven build automation and CI/CD integration.
