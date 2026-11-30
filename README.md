@@ -2,100 +2,169 @@
 
 # 🚀 Practical-2
 
-> A modern Java learning project focused on practical programming skills.
+> Java application with Maven build automation and CI/CD integration.
 
-[![Java](https://img.shields.io/badge/Java-100%25-orange?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com/)
-[![JDK](https://img.shields.io/badge/JDK-25+-blue?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![GitHub](https://img.shields.io/badge/GitHub-RomanSpichak-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RomanSpichak)
+[![Java 25+](https://img.shields.io/badge/Java-25%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
+[![Amazon AWS](https://img.shields.io/badge/Amazon_AWS-Cloud-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)](https://aws.amazon.com/)
+[![Git](https://img.shields.io/badge/Git-Version_Control-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/)
+[![Command Line](https://img.shields.io/badge/Command_Line-Terminal-000000?style=for-the-badge&logo=gnometerminal&logoColor=white)](https://en.wikipedia.org/wiki/Command-line_interface)
+[![CI/CD](https://img.shields.io/badge/CI%2FCD-Automation-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
+[![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-Java_IDE-000000?style=for-the-badge&logo=intellijidea&logoColor=white)](https://www.jetbrains.com/idea/)
+[![SonarQube](https://img.shields.io/badge/SonarQube-Code_Quality-4E9BCD?style=for-the-badge&logo=sonarqube&logoColor=white)](https://www.sonarsource.com/products/sonarqube/)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/RomanSpichak/practical-2/main.yml?label=Build&logo=githubactions&logoColor=white&style=for-the-badge)](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml)
 
 ## 📖 Description
 
-**Practical-2** demonstrates problem-solving using Java. The project is suitable for learning:
+**Practical-2** is a Java learning project developed using Maven.
 
-- 🧩 Basic Java syntax
-- 🎯 Object-oriented programming
-- 🖥️ Console application structure
-- 🛠️ Building and running Java projects
+The project demonstrates application development with Java 25+, dependency management and build automation with Maven, version control with Git, and CI/CD practices. Amazon AWS is used as part of the cloud infrastructure, while IntelliJ IDEA, the command line, and SonarQube support development, execution, and code-quality analysis.
 
-## ✨ Technology Stack
+## 🧰 Tools and Technologies
+
+| Tool / Technology | Purpose |
+|---|---|
+| ☕ Java 25+ | Application programming language |
+| 📦 Maven | Dependency management and project builds |
+| ☁️ Amazon AWS | Cloud infrastructure |
+| 🐙 Git | Source code version control |
+| 💻 Command Line / Terminal | Running commands and Java applications |
+| 🔄 CI/CD | Build and deployment automation |
+| 🧠 IntelliJ IDEA | Java development environment |
+| 🔍 SonarQube | Static code analysis and code quality |
+| 🤖 GitHub Actions | Continuous integration |
+
+## 🗺️ Diagrams
+
+### Technology Overview
 
 ```mermaid
-mindmap
-  root((Practical-2))
-    Java
-      JDK 25+
-      Object-Oriented Programming
-      Console Applications
-    Tools
-      Git
-      Java IDE
-      Maven
-      Command Line
+flowchart TB
+    PROJECT["🚀 Practical-2"]
+
+    JAVA["☕ Java 25+"]
+    MAVEN["📦 Maven"]
+    GIT["🐙 Git"]
+    TERMINAL["💻 Command Line"]
+    IDEA["🧠 IntelliJ IDEA"]
+    CICD["🔄 CI/CD"]
+    SONAR["🔍 SonarQube"]
+    AWS["☁️ Amazon AWS"]
+
+    PROJECT --> JAVA
+    PROJECT --> MAVEN
+    PROJECT --> GIT
+    PROJECT --> TERMINAL
+    PROJECT --> IDEA
+    PROJECT --> CICD
+    PROJECT --> SONAR
+    PROJECT --> AWS
+
+    JAVA --> MAVEN
+    GIT --> CICD
+    MAVEN --> CICD
+    CICD --> SONAR
+    CICD --> AWS
+    TERMINAL --> MAVEN
+    IDEA --> GIT
+
+    style PROJECT fill:#6D28D9,stroke:#4C1D95,stroke-width:3px,color:#FFFFFF,font-size:24px
+    style JAVA fill:#F97316,stroke:#C2410C,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style MAVEN fill:#DC2626,stroke:#991B1B,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style GIT fill:#EA580C,stroke:#C2410C,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style TERMINAL fill:#334155,stroke:#1E293B,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style IDEA fill:#111827,stroke:#000000,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style CICD fill:#2563EB,stroke:#1D4ED8,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style SONAR fill:#0891B2,stroke:#0E7490,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style AWS fill:#EAB308,stroke:#A16207,stroke-width:2px,color:#111827,font-size:20px
 ```
 
-## 🧭 Application Flow
+### Build and CI/CD Pipeline
 
 ```mermaid
 flowchart LR
-    A[📂 Clone Repository] --> B[☕ Install JDK]
-    B --> C[🔨 Compile Sources]
-    C --> D[▶️ Run Application]
-    D --> E[✅ View Output]
+    CLONE["🐙 Git Clone"] --> SOURCE["📝 Java Source"]
+    SOURCE --> IDEA["🧠 IntelliJ IDEA"]
+    IDEA --> COMMIT["📤 Git Commit"]
+    COMMIT --> CICD["🔄 CI/CD"]
 
-    style A fill:#7C3AED,stroke:#5B21B6,color:#FFFFFF
-    style B fill:#2563EB,stroke:#1D4ED8,color:#FFFFFF
-    style C fill:#0891B2,stroke:#0E7490,color:#FFFFFF
-    style D fill:#059669,stroke:#047857,color:#FFFFFF
-    style E fill:#16A34A,stroke:#15803D,color:#FFFFFF
+    CICD --> BUILD["📦 Maven Build"]
+    BUILD --> TEST["🧪 Tests"]
+    TEST --> PACKAGE["📦 Package JAR"]
+    PACKAGE --> SONAR["🔍 SonarQube Analysis"]
+    SONAR --> DEPLOY["☁️ Amazon AWS"]
+
+    style CLONE fill:#EA580C,stroke:#C2410C,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style SOURCE fill:#7C3AED,stroke:#5B21B6,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style IDEA fill:#111827,stroke:#000000,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style COMMIT fill:#F97316,stroke:#C2410C,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style CICD fill:#2563EB,stroke:#1D4ED8,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style BUILD fill:#DC2626,stroke:#991B1B,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style TEST fill:#9333EA,stroke:#7E22CE,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style PACKAGE fill:#16A34A,stroke:#166534,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style SONAR fill:#0891B2,stroke:#0E7490,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style DEPLOY fill:#EAB308,stroke:#A16207,stroke-width:2px,color:#111827,font-size:20px
 ```
 
-## 🧰 Requirements
+## 📥 Clone the Repository
 
-| Requirement | Description |
-|---|---|
-| ☕ JDK | Version 25 or later |
-| 💻 IDE / Terminal | IntelliJ IDEA, Eclipse, VS Code, or terminal |
-| 🐙 Git | Required to clone the repository |
-|  Maven | Version 3 |
+### Prerequisites
 
-## 🚀 Getting Started
+- Git
+- Java 25 or later
+- Apache Maven
 
-### 1. Clone the repository
+Clone the project:
 
 ```bash
 git clone https://github.com/RomanSpichak/practical-2.git
 cd practical-2
 ```
 
-### 2. Compile the source files
+## 🔨 Build the Project
+
+Build the project and create an executable JAR package:
 
 ```bash
 mvn -B clean package
 ```
 
-### 3. Run the application
+Maven will generate build artifacts in the `target/` directory.
+
+## ▶️ Run the Built Project
+
+Run the application:
 
 ```bash
-java -jar target/table_v.2.1-fat.jar
+java -jar target/practical-2.jar
 ```
 
-> ⚠️ The class name may differ depending on the project structure.
+> Replace `practical-2.jar` with the actual JAR name from the `target/` directory if it differs.
 
 ## 📁 Project Structure
 
 ```text
 practical-2/
-├── src/            # Java source code
-├── README.md       # Project documentation
-└── ...             # Additional project files
+├── src/
+│   ├── main/
+│   │   ├── java/       # Java source code
+│   │   └── resources/  # Application resources
+│   └── test/
+│       └── java/       # Automated tests
+├── target/             # Maven build artifacts
+├── pom.xml             # Maven configuration
+├── .github/
+│   └── workflows/      # GitHub Actions workflows
+└── README.md           # Project documentation
 ```
 
 ## 👤 Author
 
 **RomanSpichak**
 
-- 🐙 GitHub: [@RomanSpichak](https://github.com/RomanSpichak)
-- 📦 Repository: [practical-2](https://github.com/RomanSpichak/practical-2)
+- 🐙 **GitHub:** [@RomanSpichak](https://github.com/RomanSpichak)
+- 📦 **Repository:** [RomanSpichak/practical-2](https://github.com/RomanSpichak/practical-2)
+- 🎓 **IT School:** [programming.org.ua](https://programming.org.ua/ru)
 
 ## 📄 License
 
