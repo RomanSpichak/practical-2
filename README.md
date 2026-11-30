@@ -1,4 +1,4 @@
-# 🚀 Practical-2 add something
+# 🚀 Practical-2
 
 > Java application with Maven build automation and CI/CD integration.
 
@@ -10,7 +10,7 @@
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-Automation-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
 [![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-Java_IDE-000000?style=for-the-badge&logo=intellijidea&logoColor=white)](https://www.jetbrains.com/idea/)
 [![SonarQube](https://img.shields.io/badge/SonarQube-Code_Quality-4E9BCD?style=for-the-badge&logo=sonarqube&logoColor=white)](https://www.sonarsource.com/products/sonarqube/)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/RomanSpichak/practical-2/main.yml?label=Build&logo=githubactions&logoColor=white&style=for-the-badge)](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/RomanSpichak/practical-2/main.yml?label=Build-Status&logo=githubactions&logoColor=white&style=for-the-badge)](https://github.com/RomanSpichak/practical-2/actions/workflows/main.yml)
 
 ## 📖 Description
 

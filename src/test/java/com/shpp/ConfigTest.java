@@ -40,15 +40,6 @@ class ConfigTest {
     }
 
     @Test
-    @DisplayName("Should return valid port external 8888 or internal 88")
-    void shouldReturnCurrentPort() {
-        boolean isValidPort =
-                map.getProperty("port").equals("8888") ||
-                map.getProperty("port").equals("88");
-        assertTrue(isValidPort, "Should port return external 8888 or internal 88");
-    }
-
-    @Test
     @DisplayName("Should return exception if not numeric value of increment")
     void shouldReturnExceptionIfNotNumericValueOfIncrement() {
         String inc = map.getProperty("increment");

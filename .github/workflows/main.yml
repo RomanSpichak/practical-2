@@ -23,4 +23,4 @@ jobs:
         run: mvn -B clean package
 
       - name: Printing table
-        run: java -jar target/table_v.2.1-fat.jar
+        run: java -jar target/table_2.1.0-fat.jar
