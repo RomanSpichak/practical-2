@@ -26,6 +26,10 @@ public final class Table {
         var max = new BigDecimal(appConfig.getProperty(MAX_NUMBER));
         var inc = new BigDecimal(appConfig.getProperty(INCREMENT));
 
+        if(isNoValidVariables(min, max, inc)) {
+            return new StringBuilder("The values do endless cycle");
+        }
+
         String type = System.getProperty(TYPE, DEFAULT_TYPE).toLowerCase();
         String pattern = getPattern(max);
 
@@ -52,6 +56,18 @@ public final class Table {
         });
 
         return builder;
+    }
+
+    private static boolean isNoValidVariables(BigDecimal min, BigDecimal max, BigDecimal inc) {
+        if (min.compareTo(max) == 0 || inc.compareTo(max) == 0) {
+            log.error("The max and min equals, or inc and max equals");
+            return true;
+        }
+        if (min.signum() > 0 && max.signum() > 0 && inc.signum() < 0) {
+            log.error("The min and max positive and the inc negative ");
+            return true;
+        }
+        return inc.signum() == 0;
     }
 
     private static boolean isOverloaded(BigDecimal current, String type) {
