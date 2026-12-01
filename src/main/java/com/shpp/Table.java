@@ -48,7 +48,7 @@ public final class Table {
 
     private static String getPattern(BigDecimal max) {
         var wide = max.multiply(max);
-        int length = wide.toString().length();
+        int length = wide.toString().length() + 2;
         return "%" + length + "s";
     }
 
