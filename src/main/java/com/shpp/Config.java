@@ -19,7 +19,7 @@ public class Config {
     public static Properties getAppConfig() {
 
         Properties properties = new Properties();
-        java.io.File external = new java.io.File(APPLICATION_PROPERTIES);
+        java.io.File external = new java.io.File(APP_PROPS);
         if (external.exists()) {
             try (Reader reader = new FileReader(external, StandardCharsets.UTF_8)) {
                 properties.load(reader);
@@ -28,7 +28,7 @@ public class Config {
             }
             return properties;
         }
-        try (InputStream internal = App.class.getClassLoader().getResourceAsStream(APPLICATION_PROPERTIES)) {
+        try (InputStream internal = App.class.getClassLoader().getResourceAsStream(APP_PROPS)) {
             if (internal != null) {
                 properties.load(new InputStreamReader(internal, StandardCharsets.UTF_8));
             }

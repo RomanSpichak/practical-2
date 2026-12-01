@@ -14,13 +14,18 @@ public class App {
 
         Properties appConfig = Config.getAppConfig();
 
-        StringBuilder builder = Table.getTable(appConfig);
+        if (Validation.isValidAppConfig(appConfig)) {
 
-        if (log.isInfoEnabled()) {
-            log.info(builder.toString());
+            var table = Table.getTable(appConfig);
+
+            if (log.isInfoEnabled()) {
+                log.info(table.toString());
+            }
+
+        } else {
+            log.error("Illegal application properties data, please change {}", appConfig);
         }
 
     }
-
 
 }

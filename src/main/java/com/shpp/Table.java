@@ -19,8 +19,8 @@ public class Table {
         builder.append(appConfig.get(GREETING)).append(" ").
                 append(appConfig.get(USER_NAME)).append("\n");
 
-        var min = new BigDecimal(appConfig.getProperty(MINIMUM));
-        var max = new BigDecimal(appConfig.getProperty(MAXIMUM));
+        var min = new BigDecimal(appConfig.getProperty(MIN_NUMBER));
+        var max = new BigDecimal(appConfig.getProperty(MAX_NUMBER));
         var inc = new BigDecimal(appConfig.getProperty(INCREMENT));
 
         String type = System.getProperty(TYPE, appConfig.getProperty(TYPE_DEFAULT));
