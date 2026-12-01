@@ -11,7 +11,6 @@ public final class Constants {
     static final String MAX_NUMBER = "max.number";
     static final String USER_NAME = "user.name";
     static final String OVER_LIMIT = "overlimit";
-    static final int PADDING = 2;
     static final String BYTE = "byte";
     static final String SHORT = "short";
     static final String INT = "int";
@@ -20,6 +19,7 @@ public final class Constants {
     static final String DOUBLE = "double";
     static final int MIN = 0;
     static final int MAX = 1;
+    static final int PADDING = 2;
 
     private Constants() {
     }
