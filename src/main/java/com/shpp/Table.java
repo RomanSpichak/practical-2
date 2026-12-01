@@ -1,14 +1,17 @@
 package com.shpp;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Properties;
+import java.util.*;
 
 import static com.shpp.Constants.*;
 
 
 public final class Table {
+
+    private static final Logger log = LoggerFactory.getLogger(Table.class);
 
     private Table() {
     }
@@ -23,7 +26,7 @@ public final class Table {
         var max = new BigDecimal(appConfig.getProperty(MAX_NUMBER));
         var inc = new BigDecimal(appConfig.getProperty(INCREMENT));
 
-        String type = System.getProperty(TYPE, DEFAULT_TYPE);
+        String type = System.getProperty(TYPE, DEFAULT_TYPE).toLowerCase();
         String pattern = getPattern(max);
 
         builder.append(String.format(pattern, type));
@@ -38,7 +41,12 @@ public final class Table {
         numbers.forEach(row -> {
             builder.append(String.format(pattern, row));
             numbers.forEach(col -> {
-                builder.append(String.format(pattern, row.multiply(col)));
+                var current = row.multiply(col);
+                if (isOverloaded(current, type)) {
+                    builder.append(String.format(pattern, OVER_LIMIT));
+                } else {
+                    builder.append(String.format(pattern, current));
+                }
             });
             builder.append("\n");
         });
@@ -46,9 +54,22 @@ public final class Table {
         return builder;
     }
 
+    private static boolean isOverloaded(BigDecimal current, String type) {
+        HashMap<String, BigDecimal[]> map = new HashMap<>();
+        map.put("byte", new BigDecimal[]{BigDecimal.valueOf(Byte.MIN_VALUE), BigDecimal.valueOf(Byte.MAX_VALUE)});
+        map.put("short", new BigDecimal[]{BigDecimal.valueOf(Short.MIN_VALUE), BigDecimal.valueOf(Short.MAX_VALUE)});
+        map.put("int", new BigDecimal[]{BigDecimal.valueOf(Integer.MIN_VALUE), BigDecimal.valueOf(Integer.MAX_VALUE)});
+        var range = map.get(type);
+        if (range == null) {
+            log.error("Unknow type, {}", type);
+            return false;
+        }
+        return (current.compareTo(range[MIN]) < 0) || (current.compareTo(range[MAX]) > 0);
+    }
+
     private static String getPattern(BigDecimal max) {
         var wide = max.multiply(max);
-        int length = wide.toString().length() + 2;
+        int length = wide.toString().length() + PADDING;
         return "%" + length + "s";
     }
 
