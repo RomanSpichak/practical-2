@@ -27,7 +27,7 @@ public final class Table {
         var inc = new BigDecimal(appConfig.getProperty(INCREMENT));
 
         if(isNoValidVariables(min, max, inc)) {
-            return new StringBuilder("The values do endless cycle");
+            log.error("The values do endless cycle, please chick the values");
         }
 
         String type = System.getProperty(TYPE, DEFAULT_TYPE).toLowerCase();
