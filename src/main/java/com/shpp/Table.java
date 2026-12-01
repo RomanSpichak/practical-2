@@ -8,7 +8,7 @@ import java.util.Properties;
 import static com.shpp.Constants.*;
 
 
-public class Table {
+public final class Table {
 
     private Table() {
     }
@@ -23,26 +23,33 @@ public class Table {
         var max = new BigDecimal(appConfig.getProperty(MAX_NUMBER));
         var inc = new BigDecimal(appConfig.getProperty(INCREMENT));
 
-        String type = System.getProperty(TYPE, appConfig.getProperty(TYPE_DEFAULT));
+        String type = System.getProperty(TYPE, DEFAULT_TYPE);
+        String pattern = getPattern(max);
 
-        builder.append(String.format(PATTERN, type));
+        builder.append(String.format(pattern, type));
 
         List<BigDecimal> numbers = new ArrayList<>();
         for (var i = min; i.compareTo(max) <= 0; i = i.add(inc)) {
             numbers.add(i);
-            builder.append(String.format(PATTERN, i));
+            builder.append(String.format(pattern, i));
         }
         builder.append("\n");
 
         numbers.forEach(row -> {
-            builder.append(String.format(PATTERN, row));
+            builder.append(String.format(pattern, row));
             numbers.forEach(col -> {
-                builder.append(String.format(PATTERN, row.multiply(col)));
+                builder.append(String.format(pattern, row.multiply(col)));
             });
             builder.append("\n");
         });
 
         return builder;
+    }
+
+    private static String getPattern(BigDecimal max) {
+        var wide = max.multiply(max);
+        int length = wide.toString().length();
+        return "%" + length + "s";
     }
 
 }

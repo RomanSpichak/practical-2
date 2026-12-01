@@ -7,7 +7,7 @@ import java.util.Properties;
 
 import static com.shpp.Constants.*;
 
-public class Validation {
+public final class Validation {
 
 
     private static final Logger log = LoggerFactory.getLogger(Validation.class);

@@ -9,7 +9,7 @@ import java.util.Properties;
 
 import static com.shpp.Constants.*;
 
-public class Config {
+public final class Config {
 
     private static final Logger log = LoggerFactory.getLogger(Config.class);
 
