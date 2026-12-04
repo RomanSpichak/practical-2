@@ -5,7 +5,7 @@
 
     <groupId>com.shpp</groupId>
     <artifactId>table</artifactId>
-    <version>v.2.1</version>
+    <version>2.1.0</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>

@@ -14,13 +14,11 @@ public class App {
 
         Properties appConfig = Config.getAppConfig();
 
-        StringBuilder builder = Table.getTable(appConfig);
+        var table = Table.getTable(appConfig);
 
         if (log.isInfoEnabled()) {
-            log.info(builder.toString());
+            log.info(table.toString());
         }
-
     }
-
 
 }
