@@ -1,4 +1,4 @@
-# 🚀 Practical-2 add something
+# 🚀 Practical-2
 
 > Java application with Maven build automation and CI/CD integration.
 
