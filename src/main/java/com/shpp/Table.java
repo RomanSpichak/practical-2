@@ -64,7 +64,7 @@ public final class Table {
             return true;
         }
         if (min.signum() > 0 && max.signum() > 0 && inc.signum() < 0) {
-            log.error("The min and max positive and the inc negative ");
+            log.error("The min and max positive and the inc negative");
             return true;
         }
         return inc.signum() == 0;
@@ -93,6 +93,3 @@ public final class Table {
     }
 
 }
-
-
-
