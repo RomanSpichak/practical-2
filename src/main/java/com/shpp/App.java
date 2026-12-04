@@ -19,6 +19,7 @@ public class App {
         if (log.isInfoEnabled()) {
             log.info(table.toString());
         }
+
     }
 
 }
