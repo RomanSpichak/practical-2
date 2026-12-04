@@ -24,3 +24,13 @@ jobs:
 
       - name: Printing table
         run: java -jar target/table_2.1.0-fat.jar
+
+      - name: Copy JAR to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "target/table_2.1.0-fat.jar"
+          target: "/opt/practical-2"
+          strip_components: 1
