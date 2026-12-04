@@ -34,7 +34,7 @@
 | 🔍 SonarQube | Static code analysis and code quality |
 | 🤖 GitHub Actions | Continuous integration |
 
-## 🗺️ Diagrams
+## 🗺️ Diagram
 
 ### Technology Overview
 
@@ -45,65 +45,34 @@ flowchart TB
     JAVA["☕ Java 25+"]
     MAVEN["📦 Maven"]
     GIT["🐙 Git"]
-    TERMINAL["💻 Command Line"]
+    ACTIONS["🔄 GitHub Actions"]
+    EC2["☁️ Amazon EC2"]
     IDEA["🧠 IntelliJ IDEA"]
-    CICD["🔄 CI/CD"]
+    TERMINAL["💻 Command Line"]
     SONAR["🔍 SonarQube"]
-    AWS["☁️ Amazon AWS"]
 
     PROJECT --> JAVA
     PROJECT --> MAVEN
     PROJECT --> GIT
-    PROJECT --> TERMINAL
+    PROJECT --> ACTIONS
+    PROJECT --> EC2
     PROJECT --> IDEA
-    PROJECT --> CICD
+    PROJECT --> TERMINAL
     PROJECT --> SONAR
-    PROJECT --> AWS
 
+    GIT --> ACTIONS
     JAVA --> MAVEN
-    GIT --> CICD
-    MAVEN --> CICD
-    CICD --> SONAR
-    CICD --> AWS
-    TERMINAL --> MAVEN
-    IDEA --> GIT
+    ACTIONS -->|"Builds and uploads JAR"| EC2
 
     style PROJECT fill:#6D28D9,stroke:#4C1D95,stroke-width:3px,color:#FFFFFF,font-size:24px
     style JAVA fill:#F97316,stroke:#C2410C,stroke-width:2px,color:#FFFFFF,font-size:20px
     style MAVEN fill:#DC2626,stroke:#991B1B,stroke-width:2px,color:#FFFFFF,font-size:20px
     style GIT fill:#EA580C,stroke:#C2410C,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style ACTIONS fill:#2563EB,stroke:#1D4ED8,stroke-width:2px,color:#FFFFFF,font-size:20px
+    style EC2 fill:#EAB308,stroke:#A16207,stroke-width:2px,color:#111827,font-size:20px
+    style IDEA fill:#111827,stroke:#000000,stroke-width:2px,color:#FFFFFF,font-size:20px
     style TERMINAL fill:#334155,stroke:#1E293B,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style IDEA fill:#111827,stroke:#000000,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style CICD fill:#2563EB,stroke:#1D4ED8,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style SONAR fill:#0891B2,stroke:#0E7490,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style AWS fill:#EAB308,stroke:#A16207,stroke-width:2px,color:#111827,font-size:20px
-```
-
-### Build and CI/CD Pipeline
-
-```mermaid
-flowchart LR
-    CLONE["🐙 Git Clone"] --> SOURCE["📝 Java Source"]
-    SOURCE --> IDEA["🧠 IntelliJ IDEA"]
-    IDEA --> COMMIT["📤 Git Commit"]
-    COMMIT --> CICD["🔄 CI/CD"]
-
-    CICD --> BUILD["📦 Maven Build"]
-    BUILD --> TEST["🧪 Tests"]
-    TEST --> PACKAGE["📦 Package JAR"]
-    PACKAGE --> SONAR["🔍 SonarQube Analysis"]
-    SONAR --> DEPLOY["☁️ Amazon AWS"]
-
-    style CLONE fill:#EA580C,stroke:#C2410C,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style SOURCE fill:#7C3AED,stroke:#5B21B6,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style IDEA fill:#111827,stroke:#000000,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style COMMIT fill:#F97316,stroke:#C2410C,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style CICD fill:#2563EB,stroke:#1D4ED8,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style BUILD fill:#DC2626,stroke:#991B1B,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style TEST fill:#9333EA,stroke:#7E22CE,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style PACKAGE fill:#16A34A,stroke:#166534,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style SONAR fill:#0891B2,stroke:#0E7490,stroke-width:2px,color:#FFFFFF,font-size:20px
-    style DEPLOY fill:#EAB308,stroke:#A16207,stroke-width:2px,color:#111827,font-size:20px
+    style SONAR fill:#0891B2,stroke:#0E7490,stroke-width:2px,color:#FFFFFF,font-size:18px
 ```
 
 ## 📥 Clone the Repository
