@@ -1,61 +1,44 @@
 package com.shpp;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.List;
+import java.util.Properties;
+import java.util.stream.Stream;
 
 import static com.shpp.Constants.*;
 
-
-public final class Table {
-
-    private static final Logger log = LoggerFactory.getLogger(Table.class);
+public class Table {
 
     private Table() {
     }
 
-    public static StringBuilder getTable(Properties appConfig) {
-
-        var builder = new StringBuilder("\n");
-
-        Builder.addGreeting(appConfig, builder);
+    public static String getTableNums (Properties appConfig) {
 
         var min = new BigDecimal(appConfig.getProperty(MIN_NUMBER));
         var max = new BigDecimal(appConfig.getProperty(MAX_NUMBER));
         var inc = new BigDecimal(appConfig.getProperty(INCREMENT));
 
-        if(Validation.isNoValidVariables(min, max, inc)) {
-            log.error("The values do endless cycle, please chick the values");
-            throw new IllegalArgumentException("The values do endless cycle, please chick the values");
-        }
+        var type = System.getProperty(TYPE, DEFAULT_TYPE).toLowerCase();
+        var result = new StringBuilder("\n");
+        Builder.addGreeting(appConfig, result);
+        var pattern = Builder.getPattern(max);
 
-        String type = System.getProperty(TYPE, DEFAULT_TYPE).toLowerCase();
-        String pattern = Builder.getPattern(max);
-
-        builder.append(String.format(pattern, type));
-
-        List<BigDecimal> numbers = new ArrayList<>();
-        for (var i = min; i.compareTo(max) <= 0; i = i.add(inc)) {
-            numbers.add(i);
-            builder.append(String.format(pattern, i));
-        }
-        builder.append("\n");
+        List<BigDecimal> numbers = Stream
+                .iterate(min,
+                        i -> i.compareTo(max) <= 0,
+                        i -> i.add(inc))
+                .toList();
 
         numbers.forEach(row -> {
-            builder.append(String.format(pattern, row));
             numbers.forEach(col -> {
-                var current = row.multiply(col);
-                if (Validation.isOverloaded(current, type)) {
-                    builder.append(String.format(pattern, OVER_LIMIT));
-                } else {
-                    builder.append(String.format(pattern, current));
-                }
+                var curr = row.multiply(col);
+                result.append(Validation.isOverloaded(curr, type) ?
+                        String.format(pattern, OVER_LIMIT) :
+                        String.format(pattern, curr));
             });
-            builder.append("\n");
+            result.append("\n");
         });
-        return builder;
+        return result.toString();
     }
 
 }

@@ -47,7 +47,7 @@ public final class Validation {
         var range = map.get(type);
         if (range == null) {
             log.error("Unknow type, {}", type);
-            throw new IllegalArgumentException("Unknow this type: " + type);
+            throw new IllegalArgumentException("Unknow type: " + type);
         }
         return (current.compareTo(range[MIN]) < 0) || (current.compareTo(range[MAX]) > 0);
     }

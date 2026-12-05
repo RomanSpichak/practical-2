@@ -5,7 +5,8 @@
 
     <groupId>com.shpp</groupId>
     <artifactId>table</artifactId>
-    <version>2.1.0</version>
+    <version>3.0.0</version>
+<!--    version 3.0.0 whit lamda functions testing -->
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
