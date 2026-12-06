@@ -30,14 +30,13 @@ public class Reader {
             } catch (IOException e) {
                 LOG.error("Error - mistake at reading external file", e);
             }
-        } else {
-            InputStream internal = App.class.getClassLoader().getResourceAsStream(APP_PROPS);
-            if (internal != null) {
-                try (java.io.Reader reader = new InputStreamReader(internal, StandardCharsets.UTF_8)) {
-                    properties.load(reader);
-                } catch (Exception e) {
-                    LOG.error("Error - mistake at reading internal file", e);
-                }
+        }
+        InputStream internal = App.class.getClassLoader().getResourceAsStream(APP_PROPS);
+        if (internal != null) {
+            try (java.io.Reader reader = new InputStreamReader(internal, StandardCharsets.UTF_8)) {
+                properties.load(reader);
+            } catch (Exception e) {
+                LOG.error("Error - mistake at reading internal file", e);
             }
         }
         return properties;
