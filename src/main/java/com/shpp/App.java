@@ -3,23 +3,25 @@ package com.shpp;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Properties;
-
+import java.math.BigDecimal;
+import java.util.List;
 
 public class App {
 
-    private static final Logger log = LoggerFactory.getLogger(App.class);
+    private static final Logger LOG = LoggerFactory.getLogger(App.class);
 
     static void main() {
 
-        Properties appConfig = Config.getAppConfig();
+        var config = Reader.getConfig();
+        List<BigDecimal> numbers = Generator.getNumbers(config);
 
-        var table = Table.getTable(appConfig);
+        var builder = new StringBuilder();
+        Generator.getTitle(builder, config, numbers);
+        Generator.getBody(builder, config, numbers);
 
-        if (log.isInfoEnabled()) {
-            log.info(table.toString());
+        if (LOG.isInfoEnabled()) {
+            LOG.info(builder.toString());
         }
-
     }
 
 }

@@ -11,26 +11,26 @@ import static com.shpp.Constants.*;
 public final class Validation {
 
 
-    private static final Logger log = LoggerFactory.getLogger(Validation.class);
+    private static final Logger LOG = LoggerFactory.getLogger(Validation.class);
 
     private Validation() {
     }
 
     public static boolean isNoValidVariables(BigDecimal min, BigDecimal max, BigDecimal inc) {
         if (min.compareTo(max) == 0) {
-            log.error("The maximum and minimum numbers same values");
+            LOG.error("The maximum and minimum numbers same values");
             throw new IllegalArgumentException("The minimum and maximum numbers same values");
         }
         if (inc.compareTo(max) == 0) {
-            log.error("The increment and maximum numbers same values");
+            LOG.error("The increment and maximum numbers same values");
             throw new IllegalArgumentException("The minimum and maximum numbers same values");
         }
         if (min.signum() > 0 && max.signum() > 0 && inc.signum() < 0) {
-            log.error("The minimum and maximum are positive and the increment is negative");
+            LOG.error("The minimum and maximum are positive and the increment is negative");
             throw new IllegalArgumentException("The minimum and maximum are positive and the increment is negative");
         }
         if (min.signum() < 0 && max.signum() < 0 && inc.signum() > 0) {
-            log.error("The minimum and maximum are negative and the increment is positive");
+            LOG.error("The minimum and maximum are negative and the increment is positive");
             throw new IllegalArgumentException("The minimum and maximum are negative and the increment is positive");
         }
         return inc.signum() == 0;
@@ -46,8 +46,8 @@ public final class Validation {
         map.put(DOUBLE, new BigDecimal[]{BigDecimal.valueOf(-Double.MAX_VALUE), BigDecimal.valueOf(Double.MAX_VALUE)});
         var range = map.get(type);
         if (range == null) {
-            log.error("Unknow type, {}", type);
-            throw new IllegalArgumentException("Unknow this type: " + type);
+            LOG.error("Unknow type, {}", type);
+            throw new IllegalArgumentException("Unknow type: " + type);
         }
         return (current.compareTo(range[MIN]) < 0) || (current.compareTo(range[MAX]) > 0);
     }
