@@ -14,10 +14,10 @@ public class App {
 
         Properties appConfig = Config.getAppConfig();
 
-        var table2 = Table.getTableNums(appConfig);
+        var tableNums = Table.getTableNums(appConfig);
 
         if (log.isInfoEnabled()) {
-            log.info(table2);
+            log.info(tableNums);
         }
 
     }
