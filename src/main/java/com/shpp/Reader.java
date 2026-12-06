@@ -26,17 +26,19 @@ public class Reader {
         if (external.exists()) {
             try (java.io.Reader reader = new FileReader(external, StandardCharsets.UTF_8)) {
                 properties.load(reader);
+                return properties;
             } catch (IOException e) {
-                LOG.error("Error - mistake at reading external file: {}", e.getMessage());
+                LOG.error("Error - mistake at reading external file", e);
             }
-            return properties;
-        }
-        try (InputStream internal = App.class.getClassLoader().getResourceAsStream(APP_PROPS)) {
+        } else {
+            InputStream internal = App.class.getClassLoader().getResourceAsStream(APP_PROPS);
             if (internal != null) {
-                properties.load(new InputStreamReader(internal, StandardCharsets.UTF_8));
+                try (java.io.Reader reader = new InputStreamReader(internal, StandardCharsets.UTF_8)) {
+                    properties.load(reader);
+                } catch (Exception e) {
+                    LOG.error("Error - mistake at reading internal file", e);
+                }
             }
-        } catch (IOException e) {
-            LOG.error("Error - mistake at reading internal file: {}", e.getMessage());
         }
         return properties;
 

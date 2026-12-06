@@ -12,6 +12,9 @@ public class Generator {
     private Generator() {}
 
     public static List<BigDecimal> getNumbers(Config config) {
+        if (Validation.isNoValidVariables(config.min(), config.max(), config.inc())) {
+            throw new IllegalArgumentException("Illegal argument exception");
+        }
         return Stream
                 .iterate(config.min(),
                         i -> i.compareTo(config.max()) <= 0,
