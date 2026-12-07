@@ -26,11 +26,11 @@ public class Validation {
     }
 
     private void isInfinityCycle(Config config) {
-        if (config.min().signum() == 0) {
+        if (config.inc().signum() == 0) {
             throw new IllegalArgumentException("The increment is zero, it's infinity cycle");
         }
 
-        if (config.min().compareTo(config.max()) <= 0 && config.inc().signum() < 0) {
+        if (config.min().compareTo(config.max()) < 0 && config.inc().signum() < 0) {
             throw new IllegalArgumentException("The increment less by zero and min less max, it's infinity cycle");
         }
     }
