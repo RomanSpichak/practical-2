@@ -1,11 +1,12 @@
 package com.shpp;
 
 
-import java.io.*;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.FileSystems;
-import java.nio.file.Path;
 import java.util.Properties;
 
 import static com.shpp.Constants.*;
@@ -34,9 +35,6 @@ public class Reader {
             } catch (IOException e) {
                 throw new RuntimeException("Not found internal properties file", e);
             }
-        }
-        if (properties.isEmpty()) {
-            throw new NullPointerException("Not found external and internal properties file");
         }
         return getRecord(properties);
     }

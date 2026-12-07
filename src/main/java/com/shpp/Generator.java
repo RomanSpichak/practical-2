@@ -7,7 +7,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.shpp.Constants.*;
+import static com.shpp.Constants.OVER_LIMIT;
+import static com.shpp.Constants.PATTERN;
 
 public class Generator {
 
@@ -49,7 +50,6 @@ public class Generator {
         return res.toString();
     }
 
-
     private List<BigDecimal> getListNumbers(Config config) {
         List<BigDecimal> list = new ArrayList<>();
         for (var i = config.min(); i.compareTo(config.max()) <= 0 ; i = i.add(config.inc())) {
@@ -57,6 +57,5 @@ public class Generator {
         }
         return list;
     }
-
 
 }
