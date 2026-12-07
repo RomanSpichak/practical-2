@@ -1,42 +1,41 @@
 package com.shpp;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.math.BigDecimal;
 import java.util.HashMap;
 
+
 import static com.shpp.Constants.*;
 
-public final class Validation {
+public class Validation {
 
 
-    private static final Logger LOG = LoggerFactory.getLogger(Validation.class);
-
-    private Validation() {
+    public Validation() {
     }
 
-    public static boolean isNoValidVariables(BigDecimal min, BigDecimal max, BigDecimal inc) {
-        if (min.compareTo(max) == 0) {
-            LOG.error("The maximum and minimum numbers same values");
-            throw new IllegalArgumentException("The minimum and maximum numbers same values");
+    public Validation(Config config) {
+
+        isInfinityCycle(config);
+
+        for (BigDecimal num : new BigDecimal[]{config.min(), config.max(), config.inc()}) {
+            if (isOverMemoryLimit(num, config.type())) {
+                throw new IllegalArgumentException("The value over memory limit for this type, num: "
+                        + num + " type: " + config.type());
+            }
         }
-        if (inc.compareTo(max) == 0) {
-            LOG.error("The increment and maximum numbers same values");
-            throw new IllegalArgumentException("The minimum and maximum numbers same values");
-        }
-        if (min.signum() > 0 && max.signum() > 0 && inc.signum() < 0) {
-            LOG.error("The minimum and maximum are positive and the increment is negative");
-            throw new IllegalArgumentException("The minimum and maximum are positive and the increment is negative");
-        }
-        if (min.signum() < 0 && max.signum() < 0 && inc.signum() > 0) {
-            LOG.error("The minimum and maximum are negative and the increment is positive");
-            throw new IllegalArgumentException("The minimum and maximum are negative and the increment is positive");
-        }
-        return inc.signum() == 0;
+
     }
 
-    public static boolean isOverloaded(BigDecimal current, String type) {
+    private void isInfinityCycle(Config config) {
+        if (config.min().signum() == 0) {
+            throw new IllegalArgumentException("The increment is zero, it's infinity cycle");
+        }
+
+        if (config.min().compareTo(config.max()) <= 0 && config.inc().signum() < 0) {
+            throw new IllegalArgumentException("The increment less by zero and min less max, it's infinity cycle");
+        }
+    }
+
+    public boolean isOverMemoryLimit(BigDecimal current, String type) {
         HashMap<String, BigDecimal[]> map = new HashMap<>();
         map.put(BYTE, new BigDecimal[]{BigDecimal.valueOf(Byte.MIN_VALUE), BigDecimal.valueOf(Byte.MAX_VALUE)});
         map.put(SHORT, new BigDecimal[]{BigDecimal.valueOf(Short.MIN_VALUE), BigDecimal.valueOf(Short.MAX_VALUE)});
@@ -46,10 +45,10 @@ public final class Validation {
         map.put(DOUBLE, new BigDecimal[]{BigDecimal.valueOf(-Double.MAX_VALUE), BigDecimal.valueOf(Double.MAX_VALUE)});
         var range = map.get(type);
         if (range == null) {
-            LOG.error("Unknow type, {}", type);
-            throw new IllegalArgumentException("Unknow type: " + type);
+            throw new IllegalArgumentException("Unknow type, please check and try again: " + type);
         }
         return (current.compareTo(range[MIN]) < 0) || (current.compareTo(range[MAX]) > 0);
     }
 
 }
+

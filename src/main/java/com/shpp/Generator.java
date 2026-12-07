@@ -1,53 +1,62 @@
 package com.shpp;
 
-import java.io.Serializable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Stream;
 
 import static com.shpp.Constants.*;
 
 public class Generator {
 
-    private Generator() {}
 
-    public static List<BigDecimal> getNumbers(Config config) {
-        if (Validation.isNoValidVariables(config.min(), config.max(), config.inc())) {
-            throw new IllegalArgumentException("Illegal argument exception");
+    private static final Logger LOG = LoggerFactory.getLogger(Generator.class);
+
+    public Generator(Config config) {
+
+        if (LOG.isInfoEnabled()) {
+            LOG.info(getTable(config).toString());
         }
-        return Stream.iterate(config.min(),
-                i -> i.compareTo(config.max()) <= 0,
-                i -> i.add(config.inc())).toList();
+
     }
 
-    private static String format(Serializable object) {
-        return String.format(Reader.getConfig().wide(), object);
+    private StringBuilder getTable(Config config) {
+        List<BigDecimal> numbers = getListNumbers(config);
+        var builder = new StringBuilder("\n");
+        return builder.append(config.greeting()).append(" ").append(config.user()).append("\n")
+                .append(addHeader(config, numbers)).append(addBody(config, numbers));
     }
 
-    public static void getTitle(StringBuilder result, Config config, List<BigDecimal> numbers) {
-        result.append("\n")
-                .append(config.greeting()).append(" ")
-                .append(config.userName()).append("\n")
-                .append(format(config.type()));
-        numbers.forEach(i -> {
-            var currentNumber = Validation.isOverloaded(i, config.type()) ? OVER_LIMIT : i;
-            result.append(format(currentNumber));
-        });
-        result.append("\n");
-    }
-
-    public static void getBody(StringBuilder result, Config config, List<BigDecimal> numbers) {
+    private String addBody(Config config, List<BigDecimal> numbers) {
+        var builder = new StringBuilder("\n");
         numbers.forEach(row -> {
-            var currentNumber = Validation
-                    .isOverloaded(row, config.type()) ? OVER_LIMIT : row;
-            result.append(format(currentNumber));
+            builder.append(String.format(PATTERN, row));
             numbers.forEach(col -> {
-                var multiplyNumbers = Validation
-                        .isOverloaded(row.multiply(col), config.type()) ? OVER_LIMIT : row.multiply(col);
-                result.append(format(multiplyNumbers));
+                var multiply = new Validation().isOverMemoryLimit(
+                        row.multiply(col), config.type()) ? OVER_LIMIT : row.multiply(col);
+                builder.append(String.format(PATTERN, multiply));
             });
-            result.append("\n");
+            builder.append("\n");
         });
+        return builder.toString();
     }
+
+    private String addHeader(Config config, List<BigDecimal> numbers) {
+        var res = new StringBuilder(String.format(PATTERN, config.type()));
+        numbers.forEach(num -> res.append(String.format(PATTERN, num)));
+        return res.toString();
+    }
+
+
+    private List<BigDecimal> getListNumbers(Config config) {
+        List<BigDecimal> list = new ArrayList<>();
+        for (var i = config.min(); i.compareTo(config.max()) <= 0 ; i = i.add(config.inc())) {
+            list.add(i);
+        }
+        return list;
+    }
+
 
 }
