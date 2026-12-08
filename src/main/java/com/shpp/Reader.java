@@ -14,7 +14,6 @@ public class Reader {
     private Reader() {
     }
 
-
     public static Config getConfig() {
         var properties = new Properties();
         var external = new java.io.File(APP_PROPS);

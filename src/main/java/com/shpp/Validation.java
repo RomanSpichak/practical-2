@@ -10,22 +10,19 @@ import static com.shpp.Constants.*;
 
 public class Validation {
 
-
     private static final Logger LOG = LoggerFactory.getLogger(Validation.class);
 
-    public Validation() {
-        var config = Reader.getConfig();
-        for (BigDecimal num : new BigDecimal[]{config.min(), config.max(), config.inc()}) {
-            if (isNumbersDoInfinityCycle(config.min(), config.max(), config.inc())) {
-                throw new IllegalArgumentException("Change properties values, they do infinite cycle"
-                        + " min: " + config.min() + " max: " + config.max() + " inc: " + config.inc());
-            }
-            if (isNumberOverloadMemoryByType(num, config.type())) {
-                throw new IllegalArgumentException("The value number overload memory limit for this type"
-                        + " num: " + num + " type: " + config.type());
+    public Validation(Config config) {
+        for (BigDecimal number : new BigDecimal[]{config.min(), config.max(), config.inc()}) {
+            if (isNumberOverloadMemoryByType(number, config.type())) {
+                throw new IllegalArgumentException("The number overload memory for this type"
+                        + " number: " + number + " type: " + config.type());
             }
         }
-
+        if (isNumbersDoInfinityCycle(config.min(), config.max(), config.inc())) {
+            throw new IllegalArgumentException("Change properties values, they do infinite cycle"
+                    + " min: " + config.min() + " max: " + config.max() + " inc: " + config.inc());
+        }
     }
 
     public boolean isNumbersDoInfinityCycle(BigDecimal min, BigDecimal max, BigDecimal inc) {
@@ -42,18 +39,18 @@ public class Validation {
 
     public boolean isNumberOverloadMemoryByType(BigDecimal current, String type) {
         var hashMap = new HashMap<String, BigDecimal[]>();
-        hashMap.put(BYTE,
-                new BigDecimal[]{BigDecimal.valueOf(Byte.MIN_VALUE), BigDecimal.valueOf(Byte.MAX_VALUE)});
-        hashMap.put(SHORT,
-                new BigDecimal[]{BigDecimal.valueOf(Short.MIN_VALUE), BigDecimal.valueOf(Short.MAX_VALUE)});
-        hashMap.put(INT,
-                new BigDecimal[]{BigDecimal.valueOf(Integer.MIN_VALUE), BigDecimal.valueOf(Integer.MAX_VALUE)});
-        hashMap.put(LONG,
-                new BigDecimal[]{BigDecimal.valueOf(Long.MIN_VALUE), BigDecimal.valueOf(Long.MAX_VALUE)});
-        hashMap.put(FLOAT,
-                new BigDecimal[]{BigDecimal.valueOf(-Float.MAX_VALUE), BigDecimal.valueOf(Float.MAX_VALUE)});
-        hashMap.put(DOUBLE,
-                new BigDecimal[]{BigDecimal.valueOf(-Double.MAX_VALUE), BigDecimal.valueOf(Double.MAX_VALUE)});
+        hashMap.put(
+                BYTE, new BigDecimal[]{BigDecimal.valueOf(Byte.MIN_VALUE), BigDecimal.valueOf(Byte.MAX_VALUE)});
+        hashMap.put(
+                SHORT, new BigDecimal[]{BigDecimal.valueOf(Short.MIN_VALUE), BigDecimal.valueOf(Short.MAX_VALUE)});
+        hashMap.put(
+                INT, new BigDecimal[]{BigDecimal.valueOf(Integer.MIN_VALUE), BigDecimal.valueOf(Integer.MAX_VALUE)});
+        hashMap.put(
+                LONG, new BigDecimal[]{BigDecimal.valueOf(Long.MIN_VALUE), BigDecimal.valueOf(Long.MAX_VALUE)});
+        hashMap.put(
+                FLOAT, new BigDecimal[]{BigDecimal.valueOf(-Float.MAX_VALUE), BigDecimal.valueOf(Float.MAX_VALUE)});
+        hashMap.put(
+                DOUBLE, new BigDecimal[]{BigDecimal.valueOf(-Double.MAX_VALUE), BigDecimal.valueOf(Double.MAX_VALUE)});
         var range = hashMap.get(type.toLowerCase());
         if (range == null) {
             throw new IllegalArgumentException("Unknow type, please check and try again: " + type);
@@ -62,4 +59,3 @@ public class Validation {
     }
 
 }
-

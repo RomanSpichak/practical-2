@@ -34,7 +34,7 @@ public class TableGenerator {
         listNumbers.forEach(row -> {
             builder.append(String.format(PATTERN, row));
             listNumbers.forEach(col -> {
-                var multiply = new Validation().isNumberOverloadMemoryByType(
+                var multiply = new Validation(config).isNumberOverloadMemoryByType(
                         row.multiply(col), config.type()) ? OVER_LIMIT : row.multiply(col);
                 builder.append(String.format(PATTERN, multiply));
             });

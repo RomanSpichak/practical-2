@@ -4,7 +4,9 @@ public class App {
 
     static void main() {
 
-        new TableGenerator(Reader.getConfig());
+        var config = Reader.getConfig();
+        new Validation(config);
+        new TableGenerator(config);
 
     }
 

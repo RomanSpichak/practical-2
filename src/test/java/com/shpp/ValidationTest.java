@@ -19,7 +19,7 @@ class ValidationTest {
             "-2, 2, -1",
     })
     void returnTrueIfNumbersDoInfinityCycleTest(BigDecimal min, BigDecimal max, BigDecimal inc) {
-        assertTrue(new Validation().isNumbersDoInfinityCycle(min, max, inc));
+        assertTrue(new Validation(Reader.getConfig()).isNumbersDoInfinityCycle(min, max, inc));
     }
 
     @ParameterizedTest
@@ -39,7 +39,7 @@ class ValidationTest {
             "1.7976931348623157E308, double",
     })
     void isNumberOverloadMemoryByTypeTest(BigDecimal number, String type) {
-        assertFalse(new Validation().isNumberOverloadMemoryByType(number, type));
+        assertFalse(new Validation(Reader.getConfig()).isNumberOverloadMemoryByType(number, type));
     }
 
 
