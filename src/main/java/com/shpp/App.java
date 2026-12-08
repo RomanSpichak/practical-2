@@ -4,12 +4,8 @@ public class App {
 
     static void main() {
 
-        var config = Reader.getConfig();
-        new Validation(config);
-        new Generator(config);
+        new TableGenerator(Reader.getConfig());
 
     }
 
 }
-
-

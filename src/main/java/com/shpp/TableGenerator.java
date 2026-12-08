@@ -10,32 +10,31 @@ import java.util.List;
 import static com.shpp.Constants.OVER_LIMIT;
 import static com.shpp.Constants.PATTERN;
 
-public class Generator {
+public class TableGenerator {
 
 
-    private static final Logger LOG = LoggerFactory.getLogger(Generator.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TableGenerator.class);
 
-    public Generator(Config config) {
+    public TableGenerator(Config config) {
 
         if (LOG.isInfoEnabled()) {
             LOG.info(getTable(config).toString());
         }
-
     }
 
     private StringBuilder getTable(Config config) {
-        List<BigDecimal> numbers = getListNumbers(config);
+        var listNumbers = getListNumbers(config);
         var builder = new StringBuilder("\n");
         return builder.append(config.greeting()).append(" ").append(config.user()).append("\n")
-                .append(addHeader(config, numbers)).append(addBody(config, numbers));
+                .append(addHeader(config, listNumbers)).append(addBody(config, listNumbers));
     }
 
-    private String addBody(Config config, List<BigDecimal> numbers) {
+    private String addBody(Config config, List<BigDecimal> listNumbers) {
         var builder = new StringBuilder("\n");
-        numbers.forEach(row -> {
+        listNumbers.forEach(row -> {
             builder.append(String.format(PATTERN, row));
-            numbers.forEach(col -> {
-                var multiply = new Validation().isOverMemoryLimit(
+            listNumbers.forEach(col -> {
+                var multiply = new Validation().isNumberOverloadMemoryByType(
                         row.multiply(col), config.type()) ? OVER_LIMIT : row.multiply(col);
                 builder.append(String.format(PATTERN, multiply));
             });
@@ -44,18 +43,18 @@ public class Generator {
         return builder.toString();
     }
 
-    private String addHeader(Config config, List<BigDecimal> numbers) {
+    private String addHeader(Config config, List<BigDecimal> listNumbers) {
         var res = new StringBuilder(String.format(PATTERN, config.type()));
-        numbers.forEach(num -> res.append(String.format(PATTERN, num)));
+        listNumbers.forEach(num -> res.append(String.format(PATTERN, num)));
         return res.toString();
     }
 
     private List<BigDecimal> getListNumbers(Config config) {
-        List<BigDecimal> list = new ArrayList<>();
+        var listNumbers = new ArrayList<BigDecimal>();
         for (var i = config.min(); i.compareTo(config.max()) <= 0 ; i = i.add(config.inc())) {
-            list.add(i);
+            listNumbers.add(i);
         }
-        return list;
+        return listNumbers;
     }
 
 }

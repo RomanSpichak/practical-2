@@ -1,9 +1,7 @@
 package com.shpp;
 
-
 import java.io.FileReader;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
@@ -19,18 +17,18 @@ public class Reader {
 
     public static Config getConfig() {
         var properties = new Properties();
-        java.io.File external = new java.io.File(APP_PROPS);
+        var external = new java.io.File(APP_PROPS);
         if (external.exists()) {
-            try (java.io.Reader reader = new FileReader(external, StandardCharsets.UTF_8)) {
+            try (var reader = new FileReader(external, StandardCharsets.UTF_8)) {
                 properties.load(reader);
                 return getRecord(properties);
             } catch (IOException e) {
                 throw new RuntimeException("Not found external properties file", e);
             }
         }
-        InputStream internal = App.class.getClassLoader().getResourceAsStream(APP_PROPS);
+        var internal = App.class.getClassLoader().getResourceAsStream(APP_PROPS);
         if (internal != null) {
-            try (java.io.Reader reader = new InputStreamReader(internal, StandardCharsets.UTF_8)) {
+            try (var reader = new InputStreamReader(internal, StandardCharsets.UTF_8)) {
                 properties.load(reader);
             } catch (IOException e) {
                 throw new RuntimeException("Not found internal properties file", e);

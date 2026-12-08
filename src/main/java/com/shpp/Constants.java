@@ -10,7 +10,7 @@ public final class Constants {
     static final String MIN_NUMBER = "min.number";
     static final String MAX_NUMBER = "max.number";
     static final String USER_NAME = "user.name";
-    static final String OVER_LIMIT = "-BOOM-";
+    static final String OVER_LIMIT = "-OlM-";
     static final String BYTE = "byte";
     static final String SHORT = "short";
     static final String INT = "int";

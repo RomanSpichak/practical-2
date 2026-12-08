@@ -14,44 +14,47 @@ public class Validation {
     private static final Logger LOG = LoggerFactory.getLogger(Validation.class);
 
     public Validation() {
-    }
-
-    public Validation(Config config) {
-
-        if (isNumbersDoInfinityCycle(config.min(), config.max(), config.inc())) {
-            LOG.error("Change properties, cause they do infinite cycle");
-        }
-
+        var config = Reader.getConfig();
         for (BigDecimal num : new BigDecimal[]{config.min(), config.max(), config.inc()}) {
-            if (isOverMemoryLimit(num, config.type())) {
-                throw new IllegalArgumentException("The value over memory limit for this type, nums: "
-                        + num + " type: " + config.type());
+            if (isNumbersDoInfinityCycle(config.min(), config.max(), config.inc())) {
+                throw new IllegalArgumentException("Change properties values, they do infinite cycle"
+                        + " min: " + config.min() + " max: " + config.max() + " inc: " + config.inc());
+            }
+            if (isNumberOverloadMemoryByType(num, config.type())) {
+                throw new IllegalArgumentException("The value number overload memory limit for this type"
+                        + " num: " + num + " type: " + config.type());
             }
         }
-
 
     }
 
     public boolean isNumbersDoInfinityCycle(BigDecimal min, BigDecimal max, BigDecimal inc) {
         if (inc.signum() == 0) {
-            throw new IllegalArgumentException("The increment is zero, it's infinity cycle");
+            LOG.error("The increment is zero, it's infinity cycle");
+            return true;
         }
-
         if (min.compareTo(max) < 0 && inc.signum() < 0) {
-            throw new IllegalArgumentException("The increment less by zero and min less max, it's infinity cycle");
+            LOG.error("The increment less by zero and min less by max, it's infinity cycle");
+            return true;
         }
         return false;
     }
 
-    public boolean isOverMemoryLimit(BigDecimal current, String type) {
-        HashMap<String, BigDecimal[]> map = new HashMap<>();
-        map.put(BYTE, new BigDecimal[]{BigDecimal.valueOf(Byte.MIN_VALUE), BigDecimal.valueOf(Byte.MAX_VALUE)});
-        map.put(SHORT, new BigDecimal[]{BigDecimal.valueOf(Short.MIN_VALUE), BigDecimal.valueOf(Short.MAX_VALUE)});
-        map.put(INT, new BigDecimal[]{BigDecimal.valueOf(Integer.MIN_VALUE), BigDecimal.valueOf(Integer.MAX_VALUE)});
-        map.put(LONG, new BigDecimal[]{BigDecimal.valueOf(Long.MIN_VALUE), BigDecimal.valueOf(Long.MAX_VALUE)});
-        map.put(FLOAT, new BigDecimal[]{BigDecimal.valueOf(-Float.MAX_VALUE), BigDecimal.valueOf(Float.MAX_VALUE)});
-        map.put(DOUBLE, new BigDecimal[]{BigDecimal.valueOf(-Double.MAX_VALUE), BigDecimal.valueOf(Double.MAX_VALUE)});
-        var range = map.get(type);
+    public boolean isNumberOverloadMemoryByType(BigDecimal current, String type) {
+        var hashMap = new HashMap<String, BigDecimal[]>();
+        hashMap.put(BYTE,
+                new BigDecimal[]{BigDecimal.valueOf(Byte.MIN_VALUE), BigDecimal.valueOf(Byte.MAX_VALUE)});
+        hashMap.put(SHORT,
+                new BigDecimal[]{BigDecimal.valueOf(Short.MIN_VALUE), BigDecimal.valueOf(Short.MAX_VALUE)});
+        hashMap.put(INT,
+                new BigDecimal[]{BigDecimal.valueOf(Integer.MIN_VALUE), BigDecimal.valueOf(Integer.MAX_VALUE)});
+        hashMap.put(LONG,
+                new BigDecimal[]{BigDecimal.valueOf(Long.MIN_VALUE), BigDecimal.valueOf(Long.MAX_VALUE)});
+        hashMap.put(FLOAT,
+                new BigDecimal[]{BigDecimal.valueOf(-Float.MAX_VALUE), BigDecimal.valueOf(Float.MAX_VALUE)});
+        hashMap.put(DOUBLE,
+                new BigDecimal[]{BigDecimal.valueOf(-Double.MAX_VALUE), BigDecimal.valueOf(Double.MAX_VALUE)});
+        var range = hashMap.get(type.toLowerCase());
         if (range == null) {
             throw new IllegalArgumentException("Unknow type, please check and try again: " + type);
         }
