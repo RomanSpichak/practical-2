@@ -25,14 +25,19 @@ public class TableGenerator {
     private StringBuilder getTable(Config config) {
         var listNumbers = getListNumbers(config);
         var builder = new StringBuilder("\n");
-        return builder.append(config.greeting()).append(" ").append(config.user()).append("\n")
-                .append(addHeader(config, listNumbers)).append(addBody(config, listNumbers));
+        return builder
+                .append(config.greeting()).append(" ")
+                .append(config.user()).append("\n")
+                .append(addHeader(config, listNumbers))
+                .append(addBody(config, listNumbers));
     }
 
     private String addBody(Config config, List<BigDecimal> listNumbers) {
         var builder = new StringBuilder("\n");
         listNumbers.forEach(row -> {
-            builder.append(String.format(PATTERN, row));
+            var number = new Validation(config).isNumberOverloadMemoryByType(
+                    row, config.type()) ? OVER_LIMIT : row;
+            builder.append(String.format(PATTERN, number));
             listNumbers.forEach(col -> {
                 var multiply = new Validation(config).isNumberOverloadMemoryByType(
                         row.multiply(col), config.type()) ? OVER_LIMIT : row.multiply(col);
@@ -44,9 +49,9 @@ public class TableGenerator {
     }
 
     private String addHeader(Config config, List<BigDecimal> listNumbers) {
-        var res = new StringBuilder(String.format(PATTERN, config.type()));
-        listNumbers.forEach(num -> res.append(String.format(PATTERN, num)));
-        return res.toString();
+        var builder = new StringBuilder(String.format(PATTERN, config.type()));
+        listNumbers.forEach(num -> builder.append(String.format(PATTERN, num)));
+        return builder.toString();
     }
 
     private List<BigDecimal> getListNumbers(Config config) {

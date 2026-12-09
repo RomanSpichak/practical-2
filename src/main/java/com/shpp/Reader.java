@@ -37,7 +37,7 @@ public class Reader {
     }
 
     private static Config getRecord(Properties properties) {
-        if (properties.isEmpty()) {
+        if (properties == null) {
             throw new NullPointerException("Properties is empty, impossible create Config");
         }
         return new Config(
@@ -46,8 +46,8 @@ public class Reader {
                 new BigDecimal(properties.getProperty(MIN_NUMBER)),
                 new BigDecimal(properties.getProperty(MAX_NUMBER)),
                 new BigDecimal(properties.getProperty(INCREMENT)),
-                System.getProperty(TYPE, DEFAULT_TYPE));
+                System.getProperty(TYPE, DEFAULT_TYPE)
+        );
     }
 
 }
-

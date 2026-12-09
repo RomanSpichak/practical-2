@@ -9,6 +9,7 @@ import static com.shpp.Constants.APP_PROPS;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+
 class ReaderTest {
 
     @Test

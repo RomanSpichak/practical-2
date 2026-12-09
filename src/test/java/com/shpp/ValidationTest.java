@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ValidationTest {
 
+
     @ParameterizedTest
     @DisplayName("Return true if numbers do infinity cycle")
     @CsvSource({
@@ -22,6 +23,7 @@ class ValidationTest {
         assertTrue(new Validation(Reader.getConfig()).isNumbersDoInfinityCycle(min, max, inc));
     }
 
+
     @ParameterizedTest
     @DisplayName("Return false if number not overload memory by type")
     @CsvSource({
@@ -31,10 +33,10 @@ class ValidationTest {
             "32767, short",
             "-32768, int",
             "32767, int",
-//            "-9223372036854775808L, long",
-//            "9223372036854775807L, long",
-//            "-3.4028235E38f, float",
-//            "3.4028235E38f, float",.
+            "-9223372036854775808, long",
+            "9223372036854775807, long",
+            "-3.4028234663852886E38, float",
+            "3.4028234663852886E38, float",
             "-1.7976931348623157E308, double",
             "1.7976931348623157E308, double",
     })
