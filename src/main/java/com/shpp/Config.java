@@ -4,10 +4,9 @@ import java.math.BigDecimal;
 
 public record Config(
         String greeting,
-        String userName,
+        String user,
         BigDecimal min,
         BigDecimal max,
         BigDecimal inc,
-        String type,
-        String wide
+        String type
 ) {}

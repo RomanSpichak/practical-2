@@ -1,10 +1,8 @@
 package com.shpp;
 
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.io.*;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.Properties;
@@ -13,53 +11,43 @@ import static com.shpp.Constants.*;
 
 public class Reader {
 
-
     private Reader() {
     }
 
-    private static final Logger LOG = LoggerFactory.getLogger(Reader.class);
-
-    private static Properties readAppProps() {
-
-        Properties properties = new Properties();
-        java.io.File external = new java.io.File(APP_PROPS);
+    public static Properties getProperties() {
+        var properties = new Properties();
+        var external = new java.io.File(APP_PROPS);
         if (external.exists()) {
-            try (java.io.Reader reader = new FileReader(external, StandardCharsets.UTF_8)) {
+            try (var reader = new FileReader(external, StandardCharsets.UTF_8)) {
                 properties.load(reader);
                 return properties;
             } catch (IOException e) {
-                LOG.error("Error - mistake at reading external file", e);
+                throw new RuntimeException("Not found external properties file", e);
             }
         }
-        InputStream internal = App.class.getClassLoader().getResourceAsStream(APP_PROPS);
+        var internal = App.class.getClassLoader().getResourceAsStream(APP_PROPS);
         if (internal != null) {
-            try (java.io.Reader reader = new InputStreamReader(internal, StandardCharsets.UTF_8)) {
+            try (var reader = new InputStreamReader(internal, StandardCharsets.UTF_8)) {
                 properties.load(reader);
-            } catch (Exception e) {
-                LOG.error("Error - mistake at reading internal file", e);
+            } catch (IOException e) {
+                throw new RuntimeException("Not found internal properties file", e);
             }
         }
         return properties;
-
     }
 
-    public static Config getConfig() {
-        Properties properties = readAppProps();
+    public static Config getConfig(Properties properties) {
+        if (properties == null) {
+            throw new NullPointerException("Properties is null, impossible create Config");
+        }
         return new Config(
                 properties.getProperty(GREETING),
                 properties.getProperty(USER_NAME),
                 new BigDecimal(properties.getProperty(MIN_NUMBER)),
                 new BigDecimal(properties.getProperty(MAX_NUMBER)),
                 new BigDecimal(properties.getProperty(INCREMENT)),
-                System.getProperty(TYPE, DEFAULT_TYPE),
-                getWide(new BigDecimal(properties.getProperty(MAX_NUMBER)))
-
+                System.getProperty(TYPE, DEFAULT_TYPE)
         );
     }
 
-    private static String getWide(BigDecimal max) {
-        return "%" + (max.multiply(max).toString().length() + PADDING) + "s";
-    }
-
 }
-

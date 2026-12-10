@@ -22,9 +22,6 @@ jobs:
       - name: Package JAR
         run: mvn -B clean package
 
-      - name: Printing table
-        run: java -jar target/table_3.0.0-fat.jar
-
       - name: Copy JAR to server
         uses: appleboy/scp-action@v0.1.7
         with:

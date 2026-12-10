@@ -8,48 +8,42 @@ import java.util.HashMap;
 
 import static com.shpp.Constants.*;
 
-public final class Validation {
-
+public class Validation {
 
     private static final Logger LOG = LoggerFactory.getLogger(Validation.class);
 
-    private Validation() {
+    public Validation(Config config) {
+        if (isNumbersDoInfinityCycle(config.min(), config.max(), config.inc())) {
+            throw new IllegalArgumentException("Change properties values, they do infinity cycle"
+                    + " min: " + config.min() + " max: " + config.max() + " inc: " + config.inc());
+        }
     }
 
-    public static boolean isNoValidVariables(BigDecimal min, BigDecimal max, BigDecimal inc) {
-        if (min.compareTo(max) == 0) {
-            LOG.error("The maximum and minimum numbers same values");
-            throw new IllegalArgumentException("The minimum and maximum numbers same values");
+    public boolean isNumbersDoInfinityCycle(BigDecimal min, BigDecimal max, BigDecimal inc) {
+        if (inc.signum() == 0) {
+            LOG.error("The increment is zero, it's infinity cycle");
+            return true;
         }
-        if (inc.compareTo(max) == 0) {
-            LOG.error("The increment and maximum numbers same values");
-            throw new IllegalArgumentException("The minimum and maximum numbers same values");
+        if (min.compareTo(max) < 0 && inc.signum() < 0) {
+            LOG.error("The increment less by zero and min less by max, it's infinity cycle");
+            return true;
         }
-        if (min.signum() > 0 && max.signum() > 0 && inc.signum() < 0) {
-            LOG.error("The minimum and maximum are positive and the increment is negative");
-            throw new IllegalArgumentException("The minimum and maximum are positive and the increment is negative");
-        }
-        if (min.signum() < 0 && max.signum() < 0 && inc.signum() > 0) {
-            LOG.error("The minimum and maximum are negative and the increment is positive");
-            throw new IllegalArgumentException("The minimum and maximum are negative and the increment is positive");
-        }
-        return inc.signum() == 0;
+        return false;
     }
 
-    public static boolean isOverloaded(BigDecimal current, String type) {
-        HashMap<String, BigDecimal[]> map = new HashMap<>();
-        map.put(BYTE, new BigDecimal[]{BigDecimal.valueOf(Byte.MIN_VALUE), BigDecimal.valueOf(Byte.MAX_VALUE)});
-        map.put(SHORT, new BigDecimal[]{BigDecimal.valueOf(Short.MIN_VALUE), BigDecimal.valueOf(Short.MAX_VALUE)});
-        map.put(INT, new BigDecimal[]{BigDecimal.valueOf(Integer.MIN_VALUE), BigDecimal.valueOf(Integer.MAX_VALUE)});
-        map.put(LONG, new BigDecimal[]{BigDecimal.valueOf(Long.MIN_VALUE), BigDecimal.valueOf(Long.MAX_VALUE)});
-        map.put(FLOAT, new BigDecimal[]{BigDecimal.valueOf(-Float.MAX_VALUE), BigDecimal.valueOf(Float.MAX_VALUE)});
-        map.put(DOUBLE, new BigDecimal[]{BigDecimal.valueOf(-Double.MAX_VALUE), BigDecimal.valueOf(Double.MAX_VALUE)});
-        var range = map.get(type);
+    public boolean isNumberOverloadMemoryByType(BigDecimal current, String type) {
+        var hashMap = new HashMap<String, BigDecimal[]>();
+        hashMap.put(BYTE, new BigDecimal[]{BigDecimal.valueOf(Byte.MIN_VALUE), BigDecimal.valueOf(Byte.MAX_VALUE)});
+        hashMap.put(SHORT, new BigDecimal[]{BigDecimal.valueOf(Short.MIN_VALUE), BigDecimal.valueOf(Short.MAX_VALUE)});
+        hashMap.put(INT, new BigDecimal[]{BigDecimal.valueOf(Integer.MIN_VALUE), BigDecimal.valueOf(Integer.MAX_VALUE)});
+        hashMap.put(LONG, new BigDecimal[]{BigDecimal.valueOf(Long.MIN_VALUE), BigDecimal.valueOf(Long.MAX_VALUE)});
+        hashMap.put(FLOAT, new BigDecimal[]{BigDecimal.valueOf(-Float.MAX_VALUE), BigDecimal.valueOf(Float.MAX_VALUE)});
+        hashMap.put(DOUBLE, new BigDecimal[]{BigDecimal.valueOf(-Double.MAX_VALUE), BigDecimal.valueOf(Double.MAX_VALUE)});
+        var range = hashMap.get(type.toLowerCase());
         if (range == null) {
-            LOG.error("Unknow type, {}", type);
-            throw new IllegalArgumentException("Unknow type: " + type);
+            throw new IllegalArgumentException("Unknow type, please change and try again: " + type);
         }
-        return (current.compareTo(range[MIN]) < 0) || (current.compareTo(range[MAX]) > 0);
+        return (current.compareTo(range[MIN_VAL]) < 0) || (current.compareTo(range[MAX_VAL]) > 0);
     }
 
 }
