@@ -6,8 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 
 import static com.shpp.Constants.APP_PROPS;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 class ReaderTest {
@@ -15,8 +14,7 @@ class ReaderTest {
     @Test
     @DisplayName("Return true if external file exists")
     void returnTrueIfExternalFileExistsTest() {
-        assertTrue(new File(APP_PROPS).exists(),
-                "The external file not exist");
+        assertTrue(new File(APP_PROPS).exists(), "The external file not exist");
     }
 
     @Test
@@ -27,10 +25,25 @@ class ReaderTest {
     }
 
     @Test
+    @DisplayName("Return true if properties not null")
+    void returnTrueIfPropertiesNotNullTest() {
+        assertNotNull(Reader.getProperties(),
+                "The properties in Null");
+    }
+
+    @Test
+    @DisplayName("Return NullPointerException if properties is null")
+    void returnExceptionIfPropertiesIsNull() {
+        assertThrows(NullPointerException.class,
+                () -> Reader.getConfig(null));
+    }
+
+    @Test
     @DisplayName("Return true if app support Cyrillic")
     void returnTrueIfAppSupportCyrillicTest() {
-        assertTrue(Reader.getConfig().greeting().toLowerCase()
-                .contains("Привіт".toLowerCase()));
+        Config config = Reader.getConfig(Reader.getProperties());
+        assertTrue(config.greeting().contains("Привіт"),
+                "The app not support Cyrillic");
     }
 
 }

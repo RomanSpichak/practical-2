@@ -14,13 +14,13 @@ public class Reader {
     private Reader() {
     }
 
-    public static Config getConfig() {
+    public static Properties getProperties() {
         var properties = new Properties();
         var external = new java.io.File(APP_PROPS);
         if (external.exists()) {
             try (var reader = new FileReader(external, StandardCharsets.UTF_8)) {
                 properties.load(reader);
-                return getRecord(properties);
+                return properties;
             } catch (IOException e) {
                 throw new RuntimeException("Not found external properties file", e);
             }
@@ -33,12 +33,12 @@ public class Reader {
                 throw new RuntimeException("Not found internal properties file", e);
             }
         }
-        return getRecord(properties);
+        return properties;
     }
 
-    private static Config getRecord(Properties properties) {
+    public static Config getConfig(Properties properties) {
         if (properties == null) {
-            throw new NullPointerException("Properties is empty, impossible create Config");
+            throw new NullPointerException("Properties is null, impossible create Config");
         }
         return new Config(
                 properties.getProperty(GREETING),
