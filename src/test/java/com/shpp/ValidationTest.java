@@ -55,5 +55,4 @@ class ValidationTest {
                 isNumberOverloadMemoryByType(new BigDecimal(Float.MAX_VALUE), "float"));
     }
 
-
 }
