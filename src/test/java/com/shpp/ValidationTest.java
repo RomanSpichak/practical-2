@@ -19,7 +19,7 @@ class ValidationTest {
             "2, 22, 0",
             "-2, 2, -1",
     })
-    void returnTrueIfNumbersDoInfinityCycleTest(BigDecimal min, BigDecimal max, BigDecimal inc) {
+    void isNumbersDoInfinityCycleTest(BigDecimal min, BigDecimal max, BigDecimal inc) {
         Config config = Reader.getConfig(Reader.getProperties());
         assertTrue(new Validation(config).isNumbersDoInfinityCycle(min, max, inc),
                 "The values of numbers do infinity cycle");
@@ -43,7 +43,7 @@ class ValidationTest {
 
     @Test
     @DisplayName("Return false if Long and Float not overload memory by MAX and MIN values")
-    void returnTrueIfLongNotOverloadMemoryMaxAndMinValuesTest() {
+    void isNumberOverloadMemoryByTypeLongAndFloatTest() {
         Config config = Reader.getConfig(Reader.getProperties());
         assertFalse(new Validation(config).
                 isNumberOverloadMemoryByType(new BigDecimal(Long.MIN_VALUE), "long"));
