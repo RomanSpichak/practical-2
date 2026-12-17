@@ -7,13 +7,11 @@ public class App {
 
     private static final Logger LOG = LoggerFactory.getLogger(App.class);
 
-    static void main() {
 
-        var config = Reader.getConfig(Reader.getProperties());
-        if (LOG.isInfoEnabled()) {
-            LOG.info(new TableGenerator().getTable(config).toString());
-        }
+    public static void main(String[] args) {
 
+        Config config = Reader.getConfig(Reader.getProperties());
+        LOG.info(new TableGenerator().getTable(config).toString());
     }
 
 }

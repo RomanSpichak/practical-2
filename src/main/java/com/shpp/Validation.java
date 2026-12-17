@@ -32,14 +32,14 @@ public class Validation {
     }
 
     public boolean isNumberOverloadMemoryByType(BigDecimal current, String type) {
-        var hashMap = new HashMap<String, BigDecimal[]>();
+        HashMap<String, BigDecimal[]> hashMap = new HashMap<>();
         hashMap.put(BYTE, new BigDecimal[]{BigDecimal.valueOf(Byte.MIN_VALUE), BigDecimal.valueOf(Byte.MAX_VALUE)});
         hashMap.put(SHORT, new BigDecimal[]{BigDecimal.valueOf(Short.MIN_VALUE), BigDecimal.valueOf(Short.MAX_VALUE)});
         hashMap.put(INT, new BigDecimal[]{BigDecimal.valueOf(Integer.MIN_VALUE), BigDecimal.valueOf(Integer.MAX_VALUE)});
         hashMap.put(LONG, new BigDecimal[]{BigDecimal.valueOf(Long.MIN_VALUE), BigDecimal.valueOf(Long.MAX_VALUE)});
         hashMap.put(FLOAT, new BigDecimal[]{BigDecimal.valueOf(-Float.MAX_VALUE), BigDecimal.valueOf(Float.MAX_VALUE)});
         hashMap.put(DOUBLE, new BigDecimal[]{BigDecimal.valueOf(-Double.MAX_VALUE), BigDecimal.valueOf(Double.MAX_VALUE)});
-        var range = hashMap.get(type.toLowerCase());
+        BigDecimal[] range = hashMap.get(type.toLowerCase());
         if (range == null) {
             throw new IllegalArgumentException("Unknow type, please change and try again: " + type);
         }
