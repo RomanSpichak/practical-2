@@ -14,6 +14,7 @@ public class Reader {
 
     private final Properties properties = new Properties();
 
+
     public Reader() {
         readAndLoadProperties();
     }

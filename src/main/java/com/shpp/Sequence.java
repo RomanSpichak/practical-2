@@ -1,6 +1,7 @@
 package com.shpp;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
@@ -10,7 +11,8 @@ public class Sequence {
     private final String MAX = "maximum";
     private final String INC = "increment";
 
-    private List<Number> sequenceList;
+    private final List<Number> sequenceList = new ArrayList<>();
+
 
     public Sequence(Properties properties) {
         calcNumbersToList(properties);
