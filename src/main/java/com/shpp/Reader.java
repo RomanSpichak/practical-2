@@ -30,19 +30,21 @@ public class Reader {
         }
     }
 
-    private void internalProperties(InputStream internal, Properties properties) {
-        try (InputStreamReader reader = new InputStreamReader(internal, StandardCharsets.UTF_8)) {
-            properties.load(reader);
-        } catch (IOException e) {
-            throw new RuntimeException("Not found internal properties file", e);
-        }
-    }
-
     private void externalProperties(File external, Properties properties) {
         try (FileReader reader = new FileReader(external, StandardCharsets.UTF_8)) {
             properties.load(reader);
         } catch (IOException e) {
+            LOGGER.info("Fail loading external properties");
             throw new RuntimeException("Not found external properties file", e);
+        }
+    }
+
+    private void internalProperties(InputStream internal, Properties properties) {
+        try (InputStreamReader reader = new InputStreamReader(internal, StandardCharsets.UTF_8)) {
+            properties.load(reader);
+        } catch (IOException e) {
+            LOGGER.info("Fail loading internal properties");
+            throw new RuntimeException("Not found internal properties file", e);
         }
     }
 

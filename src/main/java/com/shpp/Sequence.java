@@ -14,12 +14,11 @@ public class Sequence {
     private final List<Number> sequenceList = new ArrayList<>();
 
 
-    public Sequence(Properties properties) {
-        calcNumbersToList(properties);
+    public Sequence(Properties properties, String type) {
+        calcNumbersToList(properties, type);
     }
 
-    private void calcNumbersToList(Properties properties) {
-        String type = properties.getProperty("type", "int");
+    private void calcNumbersToList(Properties properties, String type) {
         switch (type) {
             case "big" -> getBigBigsList(properties, sequenceList);
             case "float", "double" -> getDoublesList(properties, sequenceList);
