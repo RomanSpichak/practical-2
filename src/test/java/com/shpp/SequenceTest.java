@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SequenceTest {
 
-    @ParameterizedTest()
+    @ParameterizedTest
     @DisplayName("The sequence list is correct, (type, min, max, inc, size)")
     @CsvSource({
             "double, 2.5, 10, 2.5, 4",
@@ -21,7 +21,7 @@ class SequenceTest {
             "big, 1, 3, 0.33, 7",
             "big, 1000, 6000, 500, 11"
     })
-    void getSequenceListTest(String type, String min, String max, String inc, Integer expected) {
+    void getSequenceList(String type, String min, String max, String inc, Integer expected) {
         Properties properties = new Reader().getProperties();
         properties.setProperty("minimum", min);
         properties.setProperty("maximum", max);

@@ -7,9 +7,9 @@ import java.util.Properties;
 
 public class Sequence {
 
-    private final String MIN = "minimum";
-    private final String MAX = "maximum";
-    private final String INC = "increment";
+    private static final String MINIMUM = "minimum";
+    private static final String MAXIMUM = "maximum";
+    private static final String INCREMENT = "increment";
 
     private final List<Number> sequenceList = new ArrayList<>();
 
@@ -20,34 +20,34 @@ public class Sequence {
 
     private void calcNumbersToList(Properties properties, String type) {
         switch (type) {
-            case "big" -> getBigBigsList(properties, sequenceList);
+            case "big" -> getBigsList(properties, sequenceList);
             case "float", "double" -> getDoublesList(properties, sequenceList);
             default -> getIntegersList(properties, sequenceList);
         }
     }
 
     private void getIntegersList(Properties properties, List<Number> list) {
-        long min = Long.parseLong(properties.getProperty(MIN));
-        long max = Long.parseLong(properties.getProperty(MAX));
-        long inc = Long.parseLong(properties.getProperty(INC));
+        long min = Long.parseLong(properties.getProperty(MINIMUM));
+        long max = Long.parseLong(properties.getProperty(MAXIMUM));
+        long inc = Long.parseLong(properties.getProperty(INCREMENT));
         for (long i = min; i <= max ; i += inc) {
             list.add(i);
         }
     }
 
     private void getDoublesList(Properties properties, List<Number> list) {
-        double min = Double.parseDouble(properties.getProperty(MIN));
-        double max = Double.parseDouble(properties.getProperty(MAX));
-        double inc = Double.parseDouble(properties.getProperty(INC));
+        double min = Double.parseDouble(properties.getProperty(MINIMUM));
+        double max = Double.parseDouble(properties.getProperty(MAXIMUM));
+        double inc = Double.parseDouble(properties.getProperty(INCREMENT));
         for (double i = min; i <= max ; i += inc) {
             list.add(i);
         }
     }
 
-    private void getBigBigsList(Properties properties, List<Number> list) {
-        BigDecimal min = new BigDecimal(properties.getProperty(MIN));
-        BigDecimal max = new BigDecimal(properties.getProperty(MAX));
-        BigDecimal inc = new BigDecimal(properties.getProperty(INC));
+    private void getBigsList(Properties properties, List<Number> list) {
+        BigDecimal min = new BigDecimal(properties.getProperty(MINIMUM));
+        BigDecimal max = new BigDecimal(properties.getProperty(MAXIMUM));
+        BigDecimal inc = new BigDecimal(properties.getProperty(INCREMENT));
         for (BigDecimal i = min; i.compareTo(max) <= 0; i = i.add(inc)) {
             list.add(i);
         }
