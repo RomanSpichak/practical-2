@@ -31,16 +31,13 @@ public class Generator {
 
     private String addHeader(List<Number> sequenceList, String type, String user, String greeting, String cellSize) {
         StringBuilder builder = new StringBuilder("\n");
-        builder
-                .append(greeting).append(", ")
+        builder.append(greeting).append(", ")
                 .append(user).append("\n")
                 .append(String.format(cellSize, type));
-
         for (Number number : sequenceList) {
             builder.append(String.format(cellSize, number));
         }
         builder.append("\n");
-
         return builder.toString();
     }
 
