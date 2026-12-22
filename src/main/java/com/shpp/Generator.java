@@ -26,7 +26,7 @@ public class Generator {
     private String generateNumbersTable(List<Number> sequenceList, List<List<Number>> multiplyLists,
                                         String type, String user, String greeting, String cellSize) {
         return addHeader(sequenceList, type, user, greeting, cellSize)
-                + addBody(sequenceList, multiplyLists, cellSize);
+                + addBody(sequenceList, multiplyLists , cellSize);
     }
 
     private String addHeader(List<Number> sequenceList, String type, String user, String greeting, String cellSize) {
