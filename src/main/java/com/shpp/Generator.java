@@ -14,7 +14,7 @@ public class Generator {
     }
 
     private void generateTable(Properties properties) {
-        String type = properties.getProperty("type", "int");
+        String type = System.getProperty("type", "int");
         String user = properties.getProperty("user.name");
         String greeting = properties.getProperty("greeting");
         List<Number> sequenceList = new Sequence(properties, type).getSequenceList();
@@ -37,13 +37,12 @@ public class Generator {
         for (Number number : sequenceList) {
             builder.append(String.format(cellSize, number));
         }
-        builder.append("\n");
         return builder.toString();
     }
 
     private String addBody(List<Number> sequenceList, List<List<Number>> multiplyLists, String cellSize) {
         int i = 0;
-        StringBuilder builder = new StringBuilder();
+        StringBuilder builder = new StringBuilder("\n");
         for (List<Number> multiplyList : multiplyLists) {
             builder.append(String.format(cellSize, sequenceList.get(i)));
             for (Number number : multiplyList) {
