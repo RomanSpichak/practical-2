@@ -1,10 +1,15 @@
 package com.shpp;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.List;
 import java.util.Properties;
 
 public class Generator {
 
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(Generator.class);
 
     private String table = "";
 
@@ -14,6 +19,11 @@ public class Generator {
     }
 
     private void generateTable(Properties properties) {
+        Validation validation = new Validation();
+        if (!validation.isNumeric(properties) || validation.isInfinityCycle(properties)) {
+            LOGGER.info("Source values is not valid: {}", properties);
+            return;
+        }
         String type = System.getProperty("type", "int");
         String user = properties.getProperty("user.name");
         String greeting = properties.getProperty("greeting");
@@ -29,7 +39,8 @@ public class Generator {
                 + addBody(sequenceList, multiplyLists , cellSize);
     }
 
-    private String addHeader(List<Number> sequenceList, String type, String user, String greeting, String cellSize) {
+    private String addHeader(List<Number> sequenceList, String type, String user, String greeting,
+                             String cellSize) {
         StringBuilder builder = new StringBuilder("\n");
         builder.append(greeting).append(", ")
                 .append(user).append("\n")
@@ -40,7 +51,8 @@ public class Generator {
         return builder.toString();
     }
 
-    private String addBody(List<Number> sequenceList, List<List<Number>> multiplyLists, String cellSize) {
+    private String addBody(List<Number> sequenceList, List<List<Number>> multiplyLists,
+                           String cellSize) {
         int i = 0;
         StringBuilder builder = new StringBuilder("\n");
         for (List<Number> multiplyList : multiplyLists) {

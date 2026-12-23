@@ -27,7 +27,7 @@ class SequenceTest {
         properties.setProperty("maximum", max);
         properties.setProperty("increment", inc);
         List<Number> list = new Sequence(properties, type).getSequenceList();
-        assertEquals(expected, list.size(), "The of sequence is not correct");
+        assertEquals(expected, list.size(), "The list of sequence is not correct");
     }
 
 }
