@@ -29,8 +29,7 @@ public class Multiply {
         }
     }
 
-    private void getIntegersMultiplyLists(List<Number> sequenceList, List<List<Number>> multiplyLists,
-                                          String type) {
+    private void getIntegersMultiplyLists(List<Number> sequenceList, List<List<Number>> multiplyLists, String type) {
         for (Number row : sequenceList) {
             List<Number> list = new ArrayList<>();
             for (Number col : sequenceList) {
@@ -45,8 +44,7 @@ public class Multiply {
         }
     }
 
-    private void getDoublesMultiplyLists(List<Number> sequenceList, List<List<Number>> multiplyLists,
-                                         String type) {
+    private void getDoublesMultiplyLists(List<Number> sequenceList, List<List<Number>> multiplyLists, String type) {
         for (Number row : sequenceList) {
             List<Number> list = new ArrayList<>();
             for (Number col : sequenceList) {
@@ -61,8 +59,7 @@ public class Multiply {
         }
     }
 
-    private void getBigsMultiplyLists(List<Number> sequenceList, List<List<Number>> multiplyLists,
-                                      String type) {
+    private void getBigsMultiplyLists(List<Number> sequenceList, List<List<Number>> multiplyLists, String type) {
         for (Number row : sequenceList) {
             List<Number> list = new ArrayList<>();
             for (Number col : sequenceList) {

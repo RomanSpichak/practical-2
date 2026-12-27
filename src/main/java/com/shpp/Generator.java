@@ -25,26 +25,21 @@ public class Generator {
             return;
         }
         String type = System.getProperty("type", "int");
-        String user = properties.getProperty("user.name");
-        String greeting = properties.getProperty("greeting");
         List<Number> sequenceList = new Sequence(properties, type).getSequenceList();
         List<List<Number>> multiplyLists = new Multiply(sequenceList, type).getMultiplyLists();
         String cellSize = getCellSize(multiplyLists);
-        table = generateNumbersTable(sequenceList, multiplyLists, type, user, greeting, cellSize);
+        table = generateNumbersTable(sequenceList, multiplyLists, type, cellSize);
     }
 
     private String generateNumbersTable(List<Number> sequenceList, List<List<Number>> multiplyLists,
-                                        String type, String user, String greeting, String cellSize) {
-        return addHeader(sequenceList, type, user, greeting, cellSize)
+                                        String type, String cellSize) {
+        return addHeader(sequenceList, type, cellSize)
                 + addBody(sequenceList, multiplyLists , cellSize);
     }
 
-    private String addHeader(List<Number> sequenceList, String type, String user, String greeting,
-                             String cellSize) {
+    private String addHeader(List<Number> sequenceList, String type, String cellSize) {
         StringBuilder builder = new StringBuilder("\n");
-        builder.append(greeting).append(", ")
-                .append(user).append("\n")
-                .append(String.format(cellSize, type));
+        builder.append(String.format(cellSize, type));
         for (Number number : sequenceList) {
             builder.append(String.format(cellSize, number));
         }
