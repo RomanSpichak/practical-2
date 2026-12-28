@@ -35,7 +35,7 @@ public class Multiply {
             for (Number col : sequenceList) {
                 long curr = row.longValue() * col.longValue();
                 if (validation.isOverRange(curr, type)) {
-                    LOGGER.info("The current integer value: {} is over range by type: {}", curr, type);
+                    LOGGER.error("The current integer value: {} is over range by type: {}", curr, type);
                     return;
                 }
                 list.add(curr);
@@ -50,7 +50,7 @@ public class Multiply {
             for (Number col : sequenceList) {
                 double curr = row.doubleValue() * col.doubleValue();
                 if (validation.isOverRange(curr, type)) {
-                    LOGGER.info("The current double value: {} is over range by type: {}", curr, type);
+                    LOGGER.error("The current double value: {} is over range by type: {}", curr, type);
                     return;
                 }
                 list.add(curr);
@@ -66,7 +66,7 @@ public class Multiply {
                 BigDecimal curr = new BigDecimal(String.valueOf(row))
                         .multiply(new BigDecimal(String.valueOf(col)));
                 if (validation.isOverRange(curr, type)) {
-                    LOGGER.info("The current big value: {} is over range by type: {}", curr, type);
+                    LOGGER.error("The current big value: {} is over range by type: {}", curr, type);
                     return;
                 }
                 list.add(curr);

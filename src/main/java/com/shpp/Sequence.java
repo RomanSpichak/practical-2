@@ -39,7 +39,7 @@ public class Sequence {
         long inc = Long.parseLong(properties.getProperty(INCREMENT));
         for (long i = min; i <= max ; i += inc) {
             if (validation.isOverRange(i, type)) {
-                LOGGER.info("The current integer value: {} is over range by type: {}", i, type);
+                LOGGER.error("The current integer value: {} is over range by type: {}", i, type);
                 return;
             }
             list.add(i);
@@ -52,7 +52,7 @@ public class Sequence {
         double inc = Double.parseDouble(properties.getProperty(INCREMENT));
         for (double i = min; i <= max ; i += inc) {
             if (validation.isOverRange(i, type)) {
-                LOGGER.info("The current double value: {} is over range by type: {}", i, type);
+                LOGGER.error("The current double value: {} is over range by type: {}", i, type);
                 return;
             }
             list.add(i);

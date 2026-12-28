@@ -34,7 +34,7 @@ public class Reader {
         try (FileReader reader = new FileReader(external, StandardCharsets.UTF_8)) {
             properties.load(reader);
         } catch (IOException e) {
-            LOGGER.info("Fail loading external properties");
+            LOGGER.warn("Fail loading external properties");
             throw new RuntimeException("Not found external properties file", e);
         }
     }
@@ -43,7 +43,7 @@ public class Reader {
         try (InputStreamReader reader = new InputStreamReader(internal, StandardCharsets.UTF_8)) {
             properties.load(reader);
         } catch (IOException e) {
-            LOGGER.info("Fail loading internal properties");
+            LOGGER.warn("Fail loading internal properties");
             throw new RuntimeException("Not found internal properties file", e);
         }
     }

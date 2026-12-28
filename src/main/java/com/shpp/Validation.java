@@ -49,11 +49,11 @@ public class Validation {
         BigDecimal max = new BigDecimal(properties.getProperty(MAXIMUM));
         BigDecimal inc = new BigDecimal(properties.getProperty(INCREMENT));
         if (inc.signum() == 0) {
-            LOGGER.info("The increment: {} is zero, it's infinity cycle", inc);
+            LOGGER.warn("The increment: {} is zero, it's infinity cycle", inc);
             return true;
         }
         if (min.compareTo(max) < 0 && inc.signum() < 0) {
-            LOGGER.info("The increment: {} less by zero, and min: {} less by max: {}", inc, min, max);
+            LOGGER.warn("The increment: {} less by zero, and min: {} less by max: {}", inc, min, max);
             return true;
         }
         return false;
